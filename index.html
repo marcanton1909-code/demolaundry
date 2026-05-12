@@ -1,0 +1,1329 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+  <title>Maison Clean | Tintorería premium a domicilio</title>
+  <style>
+    @import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&family=Playfair+Display:wght@700;800;900&display=swap');
+
+    :root{
+      --ink:#07111f;
+      --navy:#101c31;
+      --navy2:#22395b;
+      --gold:#dfb867;
+      --gold2:#f7e1a9;
+      --cream:#fff8ee;
+      --paper:rgba(255,252,247,.84);
+      --white:#fff;
+      --muted:#768298;
+      --text:#111b2d;
+      --line:rgba(16,28,49,.10);
+      --danger:#b91c1c;
+      --green:#147b42;
+      --blue:#1d4ed8;
+      --amber:#9a6507;
+      --shadow:0 18px 50px rgba(7,17,31,.10);
+      --shadow2:0 26px 70px rgba(7,17,31,.18);
+      --r2:34px;
+      --r1:24px;
+      --r0:15px;
+    }
+
+    *{box-sizing:border-box}
+    html{scroll-behavior:smooth}
+    body{
+      margin:0;
+      min-height:100vh;
+      color:var(--text);
+      font-family:Inter,system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;
+      background:
+        radial-gradient(circle at 8% 0%, rgba(223,184,103,.34), transparent 27%),
+        radial-gradient(circle at 92% 4%, rgba(77,140,255,.18), transparent 29%),
+        linear-gradient(135deg,#fff8ee 0%,#f2e8d9 44%,#e9eff8 100%);
+      overflow-x:hidden;
+    }
+
+    body:before{
+      content:"";
+      position:fixed;
+      inset:0;
+      pointer-events:none;
+      opacity:.28;
+      background-image:
+        linear-gradient(rgba(16,28,49,.05) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(16,28,49,.04) 1px, transparent 1px);
+      background-size:46px 46px;
+      mask-image:linear-gradient(to bottom, black, transparent 78%);
+    }
+
+    button,input,select,textarea{font:inherit}
+    button{border:0;cursor:pointer}
+    img,svg{max-width:100%}
+
+    .shell{
+      width:min(1260px,calc(100% - 28px));
+      margin:0 auto;
+      padding:18px 0 72px;
+      position:relative;
+    }
+
+    .topbar{
+      position:sticky;
+      top:10px;
+      z-index:50;
+      display:flex;
+      align-items:center;
+      justify-content:space-between;
+      gap:14px;
+      padding:12px;
+      border:1px solid rgba(255,255,255,.84);
+      border-radius:999px;
+      background:rgba(255,252,247,.76);
+      backdrop-filter:blur(24px);
+      box-shadow:var(--shadow);
+    }
+
+    .brand{display:flex;align-items:center;gap:12px;min-width:0}
+    .brand-mark{
+      width:50px;height:50px;border-radius:19px;display:grid;place-items:center;
+      color:var(--gold2);
+      background:radial-gradient(circle at 30% 20%,rgba(247,225,169,.85),transparent 26%),linear-gradient(145deg,#07111f,#2c4368);
+      box-shadow:0 18px 36px rgba(7,17,31,.28);
+      font-family:"Playfair Display",serif;font-size:27px;font-weight:900;
+      flex:0 0 auto;
+    }
+    .brand-copy{min-width:0}
+    .brand-copy strong{display:block;font-size:16px;letter-spacing:-.03em;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+    .brand-copy span{display:block;margin-top:3px;color:var(--muted);font-size:12px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+
+    .nav{display:flex;align-items:center;justify-content:flex-end;gap:8px;flex-wrap:wrap}
+    .btn,.nav-btn{
+      min-height:42px;border-radius:999px;padding:0 15px;font-weight:900;
+      transition:transform .18s ease,box-shadow .18s ease,opacity .18s ease;
+    }
+    .btn:hover,.nav-btn:hover{transform:translateY(-1px)}
+    .btn:disabled{opacity:.52;cursor:not-allowed;transform:none}
+    .nav-btn{color:var(--navy);background:rgba(16,28,49,.07)}
+    .nav-btn.active{color:white;background:var(--navy);box-shadow:0 14px 28px rgba(16,28,49,.20)}
+    .btn-primary{color:#251a06;background:linear-gradient(135deg,var(--gold),var(--gold2));box-shadow:0 16px 34px rgba(223,184,103,.34)}
+    .btn-dark{color:white;background:linear-gradient(145deg,var(--ink),var(--navy2));box-shadow:0 16px 35px rgba(7,17,31,.22)}
+    .btn-ghost{color:var(--navy);background:rgba(255,255,255,.56);border:1px solid rgba(16,28,49,.12)}
+    .btn-danger{padding:9px 12px;border-radius:13px;color:var(--danger);background:rgba(239,68,68,.11);font-weight:900}
+
+    .hero{
+      min-height:710px;
+      display:grid;
+      grid-template-columns:1.04fr .96fr;
+      gap:34px;
+      align-items:center;
+      padding:42px 0 24px;
+    }
+    .eyebrow{
+      display:inline-flex;align-items:center;gap:9px;padding:9px 13px;border-radius:999px;
+      color:#74520f;font-size:13px;font-weight:900;background:rgba(223,184,103,.17);border:1px solid rgba(223,184,103,.30)
+    }
+    .hero h1{
+      margin:20px 0 18px;
+      max-width:790px;
+      color:var(--navy);
+      font-family:"Playfair Display",serif;
+      font-size:clamp(47px,7vw,88px);
+      line-height:.89;
+      letter-spacing:-.064em;
+    }
+    .hero p{max-width:650px;margin:0 0 24px;color:#566275;font-size:clamp(16px,2vw,19px);line-height:1.68}
+    .hero-actions,.inline-actions{display:flex;align-items:center;flex-wrap:wrap;gap:11px}
+
+    .trust-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin-top:24px;max-width:690px}
+    .trust-card{
+      padding:16px;border-radius:24px;background:rgba(255,255,255,.58);
+      border:1px solid rgba(255,255,255,.78);box-shadow:0 12px 30px rgba(7,17,31,.08)
+    }
+    .trust-card strong{display:block;color:var(--navy);font-size:22px;letter-spacing:-.04em}
+    .trust-card span{display:block;margin-top:5px;color:var(--muted);font-size:12px;line-height:1.38}
+
+    .device-area{position:relative;min-height:650px;display:grid;place-items:center}
+    .orb{position:absolute;width:80%;aspect-ratio:1;border-radius:50%;background:radial-gradient(circle,rgba(223,184,103,.36),transparent 67%);filter:blur(13px)}
+    .phone{
+      width:min(390px,94vw);min-height:630px;position:relative;padding:13px;border-radius:48px;
+      background:linear-gradient(145deg,#07101d,#2b4265);box-shadow:0 46px 110px rgba(7,17,31,.34);transform:rotate(1deg)
+    }
+    .phone-screen{
+      min-height:604px;border-radius:38px;overflow:hidden;
+      background:radial-gradient(circle at top right,rgba(223,184,103,.19),transparent 36%),linear-gradient(180deg,#fffdf8,#f5eee5);
+      padding:18px;display:flex;flex-direction:column;gap:14px
+    }
+    .phone-top,.customer-mini{display:flex;align-items:center;justify-content:space-between;gap:12px}
+    .profile{display:flex;align-items:center;gap:10px;min-width:0}
+    .avatar{width:44px;height:44px;display:grid;place-items:center;border-radius:50%;color:white;font-weight:900;background:linear-gradient(145deg,#172844,#07101d);flex:0 0 auto}
+    .profile span{display:block;color:var(--muted);font-size:12px}
+    .profile strong{display:block;max-width:165px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;font-size:14px}
+    .badge{display:inline-flex;align-items:center;gap:7px;padding:8px 10px;border-radius:999px;background:rgba(32,199,106,.13);color:var(--green);font-size:12px;font-weight:900;white-space:nowrap}
+    .phone-hero-card{
+      padding:19px;border-radius:29px;color:white;
+      background:radial-gradient(circle at 90% 0%,rgba(223,184,103,.45),transparent 36%),linear-gradient(145deg,#091323,#203657);
+      box-shadow:0 24px 48px rgba(7,17,31,.22)
+    }
+    .phone-hero-card span{color:rgba(255,255,255,.66);font-size:12px;font-weight:800}
+    .phone-hero-card h3{margin:8px 0 7px;font-family:"Playfair Display",serif;font-size:32px;line-height:1;letter-spacing:-.045em}
+    .phone-hero-card p{margin:0;color:rgba(255,255,255,.72);line-height:1.44;font-size:13px}
+    .mini-grid{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+    .mini-card{padding:14px;border-radius:22px;background:white;border:1px solid var(--line);box-shadow:0 12px 26px rgba(7,17,31,.06)}
+    .mini-icon{width:38px;height:38px;display:grid;place-items:center;margin-bottom:10px;border-radius:14px;background:rgba(223,184,103,.17);font-size:18px}
+    .mini-card strong{display:block;font-size:15px}
+    .mini-card span{display:block;color:var(--muted);margin-top:4px;font-size:12px;line-height:1.35}
+    .phone-status{margin-top:auto;padding:15px;border-radius:25px;background:white;border:1px solid var(--line)}
+    .bar{height:10px;margin-top:12px;border-radius:999px;background:rgba(16,28,49,.08);overflow:hidden}
+    .bar>div{height:100%;width:60%;border-radius:inherit;background:linear-gradient(90deg,var(--gold),var(--gold2))}
+
+    .section{padding:30px 0;scroll-margin-top:88px}
+    .section-head{display:flex;justify-content:space-between;align-items:flex-end;gap:20px;margin-bottom:16px}
+    .section-head h2{margin:0;max-width:720px;color:var(--navy);font-family:"Playfair Display",serif;font-size:clamp(35px,4.4vw,58px);line-height:.95;letter-spacing:-.05em}
+    .section-head p{max-width:590px;margin:0;color:#5d6878;line-height:1.58}
+
+    .panel{
+      position:relative;overflow:hidden;border-radius:var(--r2);border:1px solid rgba(255,255,255,.84);
+      background:rgba(255,250,242,.76);box-shadow:var(--shadow);backdrop-filter:blur(16px)
+    }
+    .panel:before{content:"";position:absolute;inset:0;pointer-events:none;background:linear-gradient(135deg,rgba(255,255,255,.44),transparent 36%)}
+    .panel>*{position:relative}
+    .grid-2{display:grid;grid-template-columns:.88fr 1.12fr;gap:18px;padding:18px}
+    .grid-payment{display:grid;grid-template-columns:.92fr 1.08fr;gap:18px;padding:18px}
+    .card{
+      padding:18px;border-radius:var(--r1);background:rgba(255,255,255,.80);
+      border:1px solid var(--line);box-shadow:0 16px 40px rgba(7,17,31,.07)
+    }
+    .card h3{margin:0 0 10px;color:var(--navy);font-size:18px;letter-spacing:-.03em}
+    .helper{margin:-2px 0 15px;color:var(--muted);font-size:13px;line-height:1.52}
+
+    .form-grid{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+    .field{display:flex;flex-direction:column;min-width:0;gap:7px}
+    .field.full{grid-column:1/-1}
+    label{color:#536074;font-size:11px;font-weight:900;text-transform:uppercase;letter-spacing:.06em}
+    input,select,textarea{
+      width:100%;min-height:47px;padding:0 13px;border-radius:var(--r0);border:1px solid rgba(16,28,49,.12);
+      outline:none;color:var(--text);background:rgba(255,253,249,.96)
+    }
+    textarea{min-height:86px;padding:12px 13px;resize:vertical}
+    input:focus,select:focus,textarea:focus{border-color:rgba(223,184,103,.78);box-shadow:0 0 0 4px rgba(223,184,103,.14);background:white}
+
+    .auth-tabs,.tabs{display:flex;gap:8px;flex-wrap:wrap}
+    .auth-tabs{display:grid;grid-template-columns:1fr 1fr;padding:6px;margin-bottom:14px;border-radius:18px;background:rgba(16,28,49,.06)}
+    .tab-lite,.tab-btn{min-height:42px;border-radius:999px;padding:0 14px;background:rgba(16,28,49,.07);color:var(--navy);font-weight:900}
+    .tab-lite{border-radius:14px;color:var(--muted);background:transparent}
+    .tab-lite.active,.tab-btn.active{background:var(--navy);color:white;box-shadow:0 14px 28px rgba(16,28,49,.16)}
+
+    .stepper{display:grid;gap:11px}
+    .step{display:grid;grid-template-columns:39px 1fr;gap:12px;align-items:start;padding:13px;border-radius:21px;background:rgba(255,255,255,.62);border:1px solid var(--line)}
+    .step-num{width:39px;height:39px;display:grid;place-items:center;border-radius:14px;color:var(--navy);background:rgba(16,28,49,.08);font-weight:900}
+    .step.active .step-num{background:var(--navy);color:white}
+    .step.done .step-num{background:rgba(32,199,106,.14);color:var(--green)}
+    .step strong{display:block;font-size:14px}
+    .step span{display:block;margin-top:4px;color:var(--muted);font-size:12px;line-height:1.35}
+    .account-status{
+      margin-top:14px;padding:15px;border-radius:24px;display:flex;align-items:center;justify-content:space-between;gap:12px;color:white;
+      background:radial-gradient(circle at right top,rgba(223,184,103,.36),transparent 38%),linear-gradient(145deg,var(--ink),var(--navy2));
+      box-shadow:0 20px 45px rgba(7,17,31,.18)
+    }
+    .account-status span{display:block;margin-top:4px;color:rgba(255,255,255,.70);font-size:12px}
+
+    .quote-builder{display:grid;gap:12px}
+    .item-adder{display:grid;grid-template-columns:1.5fr .55fr auto;gap:10px;align-items:end}
+    .price-peek{display:flex;justify-content:space-between;gap:12px;padding:12px 14px;border-radius:18px;color:#5d6878;background:rgba(16,28,49,.04);font-size:13px}
+    .price-peek strong{color:var(--navy)}
+    .item-list{display:grid;gap:10px;max-height:340px;overflow:auto;padding-right:2px}
+    .order-item{display:grid;grid-template-columns:1fr auto auto;gap:10px;align-items:center;padding:12px;border-radius:19px;background:rgba(255,253,249,.98);border:1px solid var(--line)}
+    .order-item strong{display:block;font-size:14px}
+    .order-item span{display:block;margin-top:3px;color:var(--muted);font-size:12px}
+    .price-chip{padding:9px 11px;border-radius:13px;color:#785312;background:rgba(223,184,103,.16);font-weight:900;white-space:nowrap}
+    .summary-card{
+      display:grid;gap:11px;padding:18px;border-radius:28px;color:white;
+      background:radial-gradient(circle at right top,rgba(223,184,103,.34),transparent 36%),linear-gradient(145deg,#091323,#213758);
+      box-shadow:0 26px 56px rgba(7,17,31,.23)
+    }
+    .summary-line,.summary-total{display:flex;justify-content:space-between;align-items:center;gap:12px}
+    .summary-line{color:rgba(255,255,255,.74);font-size:14px}
+    .summary-line strong{color:white}
+    .summary-total{align-items:end;margin-top:3px;padding-top:14px;border-top:1px solid rgba(255,255,255,.16)}
+    .summary-total span{color:rgba(255,255,255,.68);font-size:13px}
+    .summary-total strong{font-size:32px;letter-spacing:-.05em}
+
+    .payment-hero{
+      display:grid;gap:13px;padding:18px;border-radius:28px;color:white;
+      background:radial-gradient(circle at 88% 10%,rgba(223,184,103,.40),transparent 34%),linear-gradient(145deg,#07111f,#213a5d);
+      box-shadow:0 26px 60px rgba(7,17,31,.24)
+    }
+    .payment-hero h3{color:white;margin-bottom:0;font-size:23px}
+    .payment-hero p{color:rgba(255,255,255,.70);margin:0;line-height:1.5;font-size:13px}
+    .payment-amount{display:flex;align-items:end;justify-content:space-between;gap:16px;padding-top:12px;border-top:1px solid rgba(255,255,255,.16)}
+    .payment-amount span{color:rgba(255,255,255,.66);font-size:12px;font-weight:800;text-transform:uppercase;letter-spacing:.04em}
+    .payment-amount strong{font-size:36px;letter-spacing:-.06em}
+    .pay-method-grid{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:12px 0 14px}
+    .pay-method{padding:14px;border-radius:21px;background:rgba(255,255,255,.74);border:1px solid rgba(16,28,49,.09);text-align:left;color:var(--text);box-shadow:0 10px 28px rgba(7,17,31,.06)}
+    .pay-method.active{border-color:rgba(223,184,103,.70);box-shadow:0 0 0 4px rgba(223,184,103,.14),0 16px 36px rgba(7,17,31,.09)}
+    .pay-method b{display:block;color:var(--navy);margin-bottom:5px}
+    .pay-method span{display:block;color:var(--muted);font-size:12px;line-height:1.35}
+    .bank-box{display:grid;gap:9px;margin:12px 0;padding:14px;border-radius:22px;background:rgba(16,28,49,.045);border:1px solid var(--line)}
+    .bank-row{display:flex;justify-content:space-between;gap:12px;font-size:13px;color:#5d6878}
+    .bank-row strong{color:var(--navy);text-align:right}
+    .receipt-card{padding:14px;border-radius:22px;background:rgba(32,199,106,.10);border:1px solid rgba(32,199,106,.20);color:var(--green);font-size:13px;line-height:1.45;font-weight:700}
+
+    .retention-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin-top:16px}
+    .retention-card{padding:18px;border-radius:24px;background:rgba(255,255,255,.64);border:1px solid rgba(255,255,255,.74);box-shadow:0 12px 30px rgba(7,17,31,.07)}
+    .retention-card b{display:block;margin-bottom:6px;color:var(--navy)}
+    .retention-card span{display:block;color:var(--muted);font-size:13px;line-height:1.45}
+
+    .customer-orders{display:grid;grid-template-columns:1fr;gap:14px;padding:18px}
+    .tracking-card{display:grid;grid-template-columns:.92fr 1.08fr;gap:18px;padding:18px;border-radius:28px;background:rgba(255,255,255,.80);border:1px solid var(--line);box-shadow:0 16px 40px rgba(7,17,31,.07)}
+    .tracking-main{display:flex;flex-direction:column;gap:12px}
+    .tracking-head{display:flex;justify-content:space-between;gap:12px;align-items:flex-start}
+    .tracking-head h3{margin:0;color:var(--navy);font-size:22px;letter-spacing:-.04em}
+    .tracking-head span{color:var(--muted);font-size:12px}
+    .timeline{display:grid;gap:10px;padding-left:3px}
+    .timeline-step{display:grid;grid-template-columns:31px 1fr;gap:10px;align-items:start;color:var(--muted)}
+    .dot{width:31px;height:31px;border-radius:12px;display:grid;place-items:center;color:#667085;background:rgba(16,28,49,.07);font-size:13px;font-weight:900}
+    .timeline-step.done .dot{color:white;background:linear-gradient(145deg,var(--gold),var(--gold2))}
+    .timeline-step.active .dot{color:white;background:linear-gradient(145deg,var(--navy),var(--navy2));box-shadow:0 10px 22px rgba(16,28,49,.18)}
+    .timeline-step strong{display:block;color:var(--navy);font-size:13px}
+    .timeline-step span{display:block;margin-top:3px;color:var(--muted);font-size:12px;line-height:1.3}
+    .tracking-details{display:grid;grid-template-columns:repeat(2,1fr);gap:10px;align-content:start}
+    .detail-box{padding:13px;border-radius:18px;background:rgba(16,28,49,.045)}
+    .detail-box span{display:block;color:var(--muted);font-size:11px;font-weight:900;text-transform:uppercase;letter-spacing:.04em}
+    .detail-box strong{display:block;margin-top:6px;color:var(--navy);font-size:14px;line-height:1.3}
+    .detail-box.full{grid-column:1/-1}
+
+    .status{display:inline-flex;padding:7px 10px;border-radius:999px;font-size:12px;font-weight:900;white-space:nowrap}
+    .status.pending{background:rgba(245,158,11,.14);color:var(--amber)}
+    .status.process{background:rgba(77,140,255,.13);color:var(--blue)}
+    .status.done{background:rgba(32,199,106,.13);color:var(--green)}
+    .status.debt{background:rgba(239,68,68,.12);color:var(--danger)}
+
+    .admin-tabs{padding:18px 18px 0}
+    .admin-content{padding:18px}
+    .kpi-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin-bottom:16px}
+    .kpi{padding:18px;border-radius:24px;background:rgba(255,253,249,.95);border:1px solid var(--line)}
+    .kpi span{color:var(--muted);font-size:11px;font-weight:900;text-transform:uppercase;letter-spacing:.06em}
+    .kpi strong{display:block;margin-top:8px;color:var(--navy);font-size:30px;letter-spacing:-.05em}
+    .kpi small{display:block;margin-top:5px;color:var(--green);font-weight:900}
+    .admin-grid{display:grid;grid-template-columns:1fr .82fr;gap:14px}
+    .table-wrap{overflow:auto;border-radius:22px;border:1px solid var(--line);background:rgba(255,253,249,.96)}
+    table{width:100%;min-width:900px;border-collapse:collapse}
+    th,td{padding:13px 14px;text-align:left;border-bottom:1px solid var(--line);font-size:13px;vertical-align:middle}
+    th{color:#5d6878;background:rgba(16,28,49,.04);font-size:11px;text-transform:uppercase;letter-spacing:.05em}
+    tr:last-child td{border-bottom:0}
+    .status-select{min-width:188px;min-height:39px;border-radius:13px;padding:0 10px;font-size:12px;font-weight:800}
+    .side-list{display:grid;gap:12px}
+    .customer-card{padding:15px;border-radius:21px;background:rgba(255,253,249,.96);border:1px solid var(--line)}
+    .customer-card-top{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:8px}
+    .customer-card strong{display:block}
+    .customer-card span{display:block;color:var(--muted);font-size:12px;margin-top:3px}
+    .tiny-metrics{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-top:12px}
+    .tiny-metrics div{padding:9px;border-radius:14px;background:rgba(16,28,49,.045)}
+    .tiny-metrics b{display:block;font-size:14px}
+    .tiny-metrics small{display:block;color:var(--muted);font-size:10px;margin-top:2px}
+
+    .empty{padding:24px;border-radius:22px;text-align:center;color:var(--muted);border:1px dashed rgba(16,28,49,.25);background:rgba(255,255,255,.42)}
+    .hidden{display:none!important}
+    .toast{position:fixed;left:50%;bottom:22px;z-index:100;max-width:calc(100% - 28px);width:max-content;padding:13px 16px;border-radius:999px;color:white;background:var(--navy);box-shadow:0 22px 50px rgba(7,17,31,.28);font-size:13px;font-weight:900;text-align:center;opacity:0;pointer-events:none;transform:translateX(-50%) translateY(20px);transition:opacity .2s ease,transform .2s ease}
+    .toast.show{opacity:1;transform:translateX(-50%) translateY(0)}
+
+    /* Optimización móvil: evita cortes y convierte todo a tarjetas */
+    @media (max-width:1030px){
+      .hero,.grid-2,.grid-payment,.tracking-card,.admin-grid{grid-template-columns:1fr}
+      .device-area{min-height:auto}
+      .kpi-grid{grid-template-columns:repeat(2,1fr)}
+      .section-head{flex-direction:column;align-items:flex-start}
+      .retention-grid{grid-template-columns:1fr}
+    }
+
+    @media (max-width:720px){
+      body{background-attachment:scroll}
+      .shell{width:100%;padding:8px 10px 88px}
+      .topbar{
+        top:0;
+        border-radius:0 0 24px 24px;
+        margin:0 -10px;
+        padding:10px 10px 12px;
+        flex-direction:column;
+        align-items:stretch;
+      }
+      .brand{padding:0 2px}
+      .brand-mark{width:44px;height:44px;border-radius:16px;font-size:24px}
+      .brand-copy strong{font-size:15px}
+      .brand-copy span{font-size:11px}
+      .nav{
+        display:flex;
+        overflow-x:auto;
+        flex-wrap:nowrap;
+        justify-content:flex-start;
+        padding:2px 0 4px;
+        scrollbar-width:none;
+        -webkit-overflow-scrolling:touch;
+      }
+      .nav::-webkit-scrollbar{display:none}
+      .nav-btn,.nav .btn{flex:0 0 auto;width:auto;min-height:38px;padding:0 13px;font-size:12px}
+      .hero{min-height:auto;padding:28px 0 18px;gap:20px}
+      .hero h1{font-size:43px;line-height:.94;letter-spacing:-.055em;margin:16px 0 14px}
+      .hero p{font-size:15px;line-height:1.58;margin-bottom:18px}
+      .hero-actions{display:grid;grid-template-columns:1fr;gap:9px}
+      .hero-actions .btn{width:100%;min-height:46px}
+      .trust-grid,.form-grid,.item-adder,.mini-grid,.tracking-details,.kpi-grid,.tiny-metrics,.pay-method-grid{grid-template-columns:1fr}
+      .trust-grid{gap:9px;margin-top:16px}
+      .trust-card{padding:13px;border-radius:20px}
+      .device-area{display:none}
+      .section{padding:20px 0;scroll-margin-top:126px}
+      .section-head{gap:8px;margin-bottom:12px}
+      .section-head h2{font-size:34px;line-height:1;letter-spacing:-.045em}
+      .section-head p{font-size:13px;line-height:1.48}
+      .panel{border-radius:24px}
+      .grid-2,.grid-payment,.customer-orders,.admin-content,.admin-tabs{padding:12px}
+      .card{padding:14px;border-radius:21px}
+      .auth-tabs{grid-template-columns:1fr 1fr}
+      .step{grid-template-columns:34px 1fr;padding:11px}
+      .step-num{width:34px;height:34px;border-radius:12px}
+      .account-status{align-items:flex-start;flex-direction:column}
+      .item-adder .btn{width:100%;min-height:46px}
+      .order-item{grid-template-columns:1fr;align-items:stretch}
+      .price-chip{text-align:center}
+      .summary-card,.payment-hero{border-radius:23px;padding:15px}
+      .summary-line{font-size:13px}
+      .summary-total strong,.payment-amount strong{font-size:27px}
+      .payment-amount{align-items:flex-start;flex-direction:column}
+      .bank-row{align-items:flex-start;flex-direction:column;gap:3px}
+      .bank-row strong{text-align:left;word-break:break-word}
+      .tracking-card{padding:13px;border-radius:23px}
+      .tracking-head{flex-direction:column;gap:8px}
+      .timeline-step{grid-template-columns:29px 1fr}
+      .dot{width:29px;height:29px;border-radius:10px}
+      .detail-box.full{grid-column:1}
+      .inline-actions{display:grid;grid-template-columns:1fr;gap:9px;width:100%}
+      .inline-actions .btn{width:100%;min-height:44px}
+      .kpi{padding:14px;border-radius:20px}
+      .kpi strong{font-size:25px}
+      .admin-grid{gap:12px}
+
+      .table-wrap{
+        overflow:visible;
+        border:0;
+        background:transparent;
+      }
+      table,thead,tbody,tr,th,td{
+        display:block;
+        width:100%;
+        min-width:0;
+      }
+      table{min-width:0}
+      thead{display:none}
+      tr{
+        margin-bottom:10px;
+        padding:12px;
+        border:1px solid var(--line);
+        border-radius:18px;
+        background:rgba(255,253,249,.94);
+        box-shadow:0 10px 24px rgba(7,17,31,.06);
+      }
+      td{
+        display:grid;
+        grid-template-columns:115px 1fr;
+        gap:10px;
+        padding:9px 0;
+        border-bottom:1px solid rgba(16,28,49,.07);
+        word-break:break-word;
+      }
+      td:last-child{border-bottom:0}
+      td:before{
+        content:attr(data-label);
+        color:var(--muted);
+        font-size:11px;
+        font-weight:900;
+        text-transform:uppercase;
+        letter-spacing:.04em;
+      }
+      .status-select{width:100%;min-width:0}
+      .customer-card-top{align-items:flex-start;flex-direction:column}
+      .toast{bottom:14px;border-radius:18px;width:calc(100% - 22px)}
+    }
+
+    @media (max-width:380px){
+      .hero h1{font-size:38px}
+      .section-head h2{font-size:31px}
+      .nav-btn,.nav .btn{font-size:11px;padding:0 10px}
+      td{grid-template-columns:98px 1fr}
+    }
+  </style>
+</head>
+<body>
+  <main class="shell">
+    <nav class="topbar">
+      <div class="brand">
+        <div class="brand-mark">M</div>
+        <div class="brand-copy">
+          <strong>Maison Clean</strong>
+          <span>Tintorería premium a domicilio</span>
+        </div>
+      </div>
+      <div class="nav">
+        <button class="nav-btn active" data-scroll="inicio">Inicio</button>
+        <button class="nav-btn" data-scroll="cuenta">Cuenta</button>
+        <button class="nav-btn" data-scroll="orden">Orden</button>
+        <button class="nav-btn" data-scroll="pago">Pago</button>
+        <button class="nav-btn" data-scroll="mis-ordenes">Mis órdenes</button>
+        <button class="nav-btn" data-scroll="admin">Admin</button>
+        <button class="btn btn-primary" data-scroll="cuenta">Empezar</button>
+      </div>
+    </nav>
+
+    <section class="hero" id="inicio">
+      <div>
+        <div class="eyebrow">✦ Tintorería, recolección y entrega sin salir de casa</div>
+        <h1>Una tintorería premium para gente que no tiene tiempo que perder.</h1>
+        <p>Plataforma móvil para crear cuenta, cotizar prendas, agendar recolección, pagar y seguir el estatus de la orden. Del lado del negocio permite operar clientes, cobranza, frecuencia, utilidad y logística.</p>
+        <div class="hero-actions">
+          <button class="btn btn-primary" data-scroll="cuenta">Crear cuenta</button>
+          <button class="btn btn-ghost" data-scroll="pago">Ver flujo de pago</button>
+          <button class="btn btn-dark" data-scroll="admin">Panel administrador</button>
+        </div>
+        <div class="trust-grid">
+          <div class="trust-card"><strong>24-48h</strong><span>Entrega estimada según zona, volumen y carga operativa.</span></div>
+          <div class="trust-card"><strong>+15%</strong><span>Utilidad automática sobre costo base de lavandería aliada.</span></div>
+          <div class="trust-card"><strong>Club</strong><span>Retención mediante frecuencia, puntos y recordatorios.</span></div>
+        </div>
+      </div>
+
+      <div class="device-area">
+        <div class="orb"></div>
+        <div class="phone">
+          <div class="phone-screen">
+            <div class="phone-top">
+              <div class="profile">
+                <div class="avatar" id="phoneAvatar">MC</div>
+                <div><span id="phoneGreeting">Hola, Marco</span><strong id="phoneSubtitle">Tu orden va en camino</strong></div>
+              </div>
+              <div class="badge" id="phoneBadge">● Activo</div>
+            </div>
+            <div class="phone-hero-card">
+              <span>Orden actual</span>
+              <h3 id="phoneOrderId">AC-1027</h3>
+              <p id="phoneOrderStatus">En tintorería · Estamos procesando tus prendas.</p>
+            </div>
+            <div class="mini-grid">
+              <div class="mini-card"><div class="mini-icon">👔</div><strong>Prendas</strong><span>Camisas, sacos, vestidos, chamarras y más.</span></div>
+              <div class="mini-card"><div class="mini-icon">💳</div><strong>Pago</strong><span>Tarjeta o transferencia validada.</span></div>
+              <div class="mini-card"><div class="mini-icon">🚚</div><strong>Ruta</strong><span>Recolección y entrega programada.</span></div>
+              <div class="mini-card"><div class="mini-icon">✨</div><strong>Premium</strong><span>Seguimiento y experiencia elegante.</span></div>
+            </div>
+            <div class="phone-status">
+              <div class="customer-mini">
+                <strong id="phoneMiniStatus">En tintorería</strong>
+                <span class="status process" id="phoneMiniBadge">62%</span>
+              </div>
+              <div class="bar"><div id="phoneProgress"></div></div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="cuenta">
+      <div class="section-head">
+        <h2>Cuenta del cliente</h2>
+        <p>El cliente crea su perfil, guarda contacto y dirección. Después puede cotizar, pagar y revisar el avance de cada orden.</p>
+      </div>
+      <div class="panel grid-2">
+        <div class="card">
+          <h3>Flujo pensado para conversión</h3>
+          <p class="helper">Registro rápido, dirección precargada, cotización inmediata, pago claro y seguimiento visible.</p>
+          <div class="stepper">
+            <div class="step active" id="stepAccount"><div class="step-num">1</div><div><strong>Crear cuenta o iniciar sesión</strong><span>Nombre, WhatsApp, correo y contraseña.</span></div></div>
+            <div class="step" id="stepAddress"><div class="step-num">2</div><div><strong>Guardar dirección</strong><span>Zona, referencias y horario de recolección.</span></div></div>
+            <div class="step" id="stepQuote"><div class="step-num">3</div><div><strong>Seleccionar prendas</strong><span>Lista desplegable con precio visible.</span></div></div>
+            <div class="step" id="stepPay"><div class="step-num">4</div><div><strong>Pagar la orden</strong><span>Tarjeta o transferencia con referencia.</span></div></div>
+            <div class="step" id="stepTracking"><div class="step-num">5</div><div><strong>Seguimiento</strong><span>El cliente ve pago, estatus, entrega y progreso.</span></div></div>
+          </div>
+        </div>
+
+        <div class="card">
+          <div class="auth-tabs">
+            <button class="tab-lite active" id="showRegister">Crear cuenta</button>
+            <button class="tab-lite" id="showLogin">Iniciar sesión</button>
+          </div>
+          <div id="registerForm">
+            <h3>Crear cuenta nueva</h3>
+            <p class="helper">Al crear la cuenta, se activa la sesión y los datos pasan al pedido.</p>
+            <div class="form-grid">
+              <div class="field"><label>Nombre completo</label><input id="registerName" value="Marco Cruz" placeholder="Nombre completo" /></div>
+              <div class="field"><label>WhatsApp</label><input id="registerPhone" value="8126424062" placeholder="10 dígitos" /></div>
+              <div class="field"><label>Correo</label><input id="registerEmail" value="marco@email.com" placeholder="correo@dominio.com" /></div>
+              <div class="field"><label>Contraseña</label><input id="registerPassword" type="password" value="123456" placeholder="Mínimo 6 caracteres" /></div>
+              <div class="field full"><label>Dirección principal</label><textarea id="registerAddress" placeholder="Calle, número, colonia, referencias">Col. Del Valle, Monterrey, N.L. Referencia: edificio con portón negro.</textarea></div>
+              <div class="field"><label>Tipo de cliente</label><select id="customerType"><option>Ejecutivo / oficina</option><option selected>Hogar / familia</option><option>Cliente frecuente</option><option>Hotel / Airbnb</option></select></div>
+              <div class="field"><label>Preferencia de contacto</label><select id="contactPreference"><option selected>WhatsApp</option><option>Correo</option><option>Llamada</option></select></div>
+            </div>
+            <div class="inline-actions" style="margin-top:14px"><button class="btn btn-primary" id="createAccount">Crear cuenta y continuar</button></div>
+          </div>
+
+          <div id="loginForm" class="hidden">
+            <h3>Iniciar sesión</h3>
+            <p class="helper">Usa marco@email.com y cualquier contraseña para simular el acceso.</p>
+            <div class="form-grid">
+              <div class="field full"><label>Correo</label><input id="loginEmail" value="marco@email.com" placeholder="correo@dominio.com" /></div>
+              <div class="field full"><label>Contraseña</label><input id="loginPassword" type="password" value="123456" placeholder="Contraseña" /></div>
+            </div>
+            <div class="inline-actions" style="margin-top:14px"><button class="btn btn-dark" id="loginAccount">Entrar a mi cuenta</button></div>
+          </div>
+
+          <div class="account-status">
+            <div><strong>Cuenta activa</strong><span id="accountStatusText">Marco Cruz · marco@email.com · WhatsApp</span></div>
+            <div class="badge">Cliente listo</div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="orden">
+      <div class="section-head">
+        <h2>Cotizar y crear orden</h2>
+        <p>El usuario selecciona prendas desde una lista desplegable, ve precio por artículo, suma logística y confirma una orden antes de pagar.</p>
+      </div>
+      <div class="panel grid-2">
+        <div class="card">
+          <h3>Datos de recolección</h3>
+          <p class="helper">Se llenan desde la cuenta, pero pueden modificarse para cada pedido.</p>
+          <div class="form-grid">
+            <div class="field"><label>Nombre</label><input id="clientName" value="Marco Cruz" placeholder="Nombre completo" /></div>
+            <div class="field"><label>WhatsApp</label><input id="clientPhone" value="8126424062" placeholder="10 dígitos" /></div>
+            <div class="field full"><label>Correo</label><input id="clientEmail" value="marco@email.com" placeholder="correo@dominio.com" /></div>
+            <div class="field full"><label>Dirección de recolección y entrega</label><textarea id="clientAddress" placeholder="Calle, número, colonia, referencias">Col. Del Valle, Monterrey, N.L. Referencia: edificio con portón negro.</textarea></div>
+            <div class="field"><label>Fecha de recolección</label><input id="pickupDate" type="date" /></div>
+            <div class="field"><label>Horario</label><select id="pickupTime"><option>08:00 - 10:00</option><option selected>10:00 - 12:00</option><option>12:00 - 14:00</option><option>16:00 - 19:00</option></select></div>
+            <div class="field full"><label>Zona logística</label><select id="deliveryZone"><option value="79">Zona cercana - $79 recolección y entrega</option><option value="119" selected>Zona media - $119 recolección y entrega</option><option value="169">Zona extendida - $169 recolección y entrega</option></select></div>
+            <div class="field full"><label>Preferencia de pago</label><select id="paymentMethod"><option>Tarjeta en línea</option><option selected>Transferencia bancaria</option></select></div>
+          </div>
+        </div>
+
+        <div class="card quote-builder">
+          <h3>Cotizador de prendas</h3>
+          <div class="item-adder">
+            <div class="field"><label>Prenda o artículo</label><select id="garmentSelect"></select></div>
+            <div class="field"><label>Cantidad</label><input id="garmentQty" type="number" min="1" value="1" /></div>
+            <button class="btn btn-primary" id="addGarment">Agregar</button>
+          </div>
+          <div class="price-peek"><span>Precio de la prenda seleccionada</span><strong id="selectedPrice">$0</strong></div>
+          <div id="itemList" class="item-list"></div>
+          <div class="summary-card">
+            <div class="summary-line"><span>Subtotal tintorería</span><strong id="subtotalText">$0</strong></div>
+            <div class="summary-line"><span>Utilidad sobre prendas</span><strong id="marginText">$0</strong></div>
+            <div class="summary-line"><span>Recolección + entrega</span><strong id="logisticsText">$119</strong></div>
+            <div class="summary-line"><span>IVA estimado</span><strong id="taxText">$0</strong></div>
+            <div class="summary-total"><span>Total previo</span><strong id="totalText">$0</strong></div>
+            <button class="btn btn-primary" id="createOrder">Confirmar orden y pasar a pago</button>
+          </div>
+        </div>
+      </div>
+      <div class="retention-grid">
+        <div class="retention-card"><b>Suscripción mensual</b><span>Planes con 2, 4 u 8 recolecciones para familias, ejecutivos y oficinas.</span></div>
+        <div class="retention-card"><b>Puntos CleanClub</b><span>Acumulación por frecuencia, referidos y pagos anticipados.</span></div>
+        <div class="retention-card"><b>Recordatorios inteligentes</b><span>WhatsApp para prendas recurrentes: camisas, sacos, vestidos y edredones.</span></div>
+      </div>
+    </section>
+
+    <section class="section" id="pago">
+      <div class="section-head">
+        <h2>Centro de pago del cliente</h2>
+        <p>El cliente puede elegir la orden pendiente, pagar con tarjeta o registrar transferencia. Al confirmar el pago, cambia cobranza y el estatus de la orden.</p>
+      </div>
+      <div class="panel grid-payment">
+        <div class="payment-hero">
+          <h3>Resumen de pago</h3>
+          <p>Selecciona una orden pendiente. El sistema calcula el saldo, muestra el método de pago y actualiza la orden en tiempo real.</p>
+          <div class="field">
+            <label style="color:rgba(255,255,255,.72)">Orden a pagar</label>
+            <select id="paymentOrderSelect"></select>
+          </div>
+          <div class="payment-amount">
+            <div><span>Saldo pendiente</span><strong id="paymentDueText">$0</strong></div>
+            <div class="status debt" id="paymentStatusBadge">Por pagar</div>
+          </div>
+          <div id="paymentSummary" class="receipt-card" style="background:rgba(255,255,255,.10);border-color:rgba(255,255,255,.16);color:rgba(255,255,255,.82)">Selecciona una orden para continuar.</div>
+        </div>
+
+        <div class="card">
+          <h3>Método de pago</h3>
+          <p class="helper">Este flujo está simulado para el MVP. En producción se conectaría a Stripe, Mercado Pago, OpenPay o Conekta.</p>
+          <div class="pay-method-grid">
+            <button class="pay-method active" data-pay="card"><b>💳 Tarjeta en línea</b><span>Captura tarjeta, vencimiento y CVV. Confirmación inmediata.</span></button>
+            <button class="pay-method" data-pay="transfer"><b>🏦 Transferencia</b><span>Datos bancarios, referencia y comprobante para conciliación.</span></button>
+          </div>
+
+          <div id="cardPaymentForm">
+            <div class="form-grid">
+              <div class="field full"><label>Nombre en tarjeta</label><input id="cardName" value="Marco Cruz" placeholder="Nombre del titular" /></div>
+              <div class="field full"><label>Número de tarjeta</label><input id="cardNumber" value="4242 4242 4242 4242" placeholder="0000 0000 0000 0000" /></div>
+              <div class="field"><label>Vencimiento</label><input id="cardExp" value="12/28" placeholder="MM/AA" /></div>
+              <div class="field"><label>CVV</label><input id="cardCvv" value="123" placeholder="123" /></div>
+            </div>
+          </div>
+
+          <div id="transferPaymentForm" class="hidden">
+            <div class="bank-box">
+              <div class="bank-row"><span>Banco</span><strong>BBVA</strong></div>
+              <div class="bank-row"><span>Beneficiario</span><strong>Maison Clean MX</strong></div>
+              <div class="bank-row"><span>CLABE</span><strong>012 180 00123456789 0</strong></div>
+              <div class="bank-row"><span>Concepto</span><strong id="transferConcept">Orden Maison</strong></div>
+            </div>
+            <div class="form-grid">
+              <div class="field full"><label>Referencia de transferencia</label><input id="transferReference" placeholder="Ej. SPEI 238947" /></div>
+              <div class="field full"><label>Comprobante</label><input id="transferFile" type="file" /></div>
+            </div>
+          </div>
+
+          <div class="inline-actions" style="margin-top:14px">
+            <button class="btn btn-primary" id="confirmPayment">Confirmar pago</button>
+            <button class="btn btn-ghost" id="copyBankInfo">Copiar datos bancarios</button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="mis-ordenes">
+      <div class="section-head">
+        <h2>Mis órdenes y seguimiento</h2>
+        <p>Vista del cliente para revisar estatus, avance, pago, dirección, horario y detalle del pedido. Esta sección se actualiza cuando el administrador cambia el estatus.</p>
+      </div>
+      <div class="panel"><div class="customer-orders" id="customerOrders"></div></div>
+    </section>
+
+    <section class="section" id="admin">
+      <div class="section-head">
+        <h2>Panel administrativo</h2>
+        <p>Vista ejecutiva para administrar clientes, órdenes, cobranza, utilidad, operación logística, frecuencia y estatus de pedidos.</p>
+      </div>
+      <div class="panel">
+        <div class="admin-tabs tabs">
+          <button class="tab-btn active" data-tab="dashboard">Dashboard</button>
+          <button class="tab-btn" data-tab="orders">Órdenes</button>
+          <button class="tab-btn" data-tab="clients">Clientes</button>
+          <button class="tab-btn" data-tab="finance">Cobranza</button>
+        </div>
+        <div class="admin-content">
+          <div id="dashboardTab" class="tab-panel">
+            <div class="kpi-grid">
+              <div class="kpi"><span>Ventas estimadas</span><strong id="kpiRevenue">$0</strong><small>+12% semana</small></div>
+              <div class="kpi"><span>Utilidad bruta</span><strong id="kpiProfit">$0</strong><small>Margen controlado</small></div>
+              <div class="kpi"><span>Órdenes activas</span><strong id="kpiOrders">0</strong><small>Operación diaria</small></div>
+              <div class="kpi"><span>Clientes frecuentes</span><strong id="kpiRepeat">0</strong><small>Retención</small></div>
+            </div>
+            <div class="admin-grid">
+              <div class="card"><h3>Órdenes recientes</h3><div class="table-wrap"><table><thead><tr><th>Orden</th><th>Cliente</th><th>Prendas</th><th>Total</th><th>Pago</th><th>Estatus</th></tr></thead><tbody id="recentOrders"></tbody></table></div></div>
+              <div class="card"><h3>Top clientes por frecuencia</h3><div id="topClients" class="side-list"></div></div>
+            </div>
+          </div>
+          <div id="ordersTab" class="tab-panel hidden">
+            <div class="card"><h3>Gestión de órdenes</h3><p class="helper">El administrador actualiza el estatus y el cliente lo ve reflejado en “Mis órdenes”.</p><div class="table-wrap"><table><thead><tr><th>Orden</th><th>Fecha</th><th>Cliente</th><th>Dirección</th><th>Total</th><th>Pago</th><th>Estatus actual</th><th>Actualizar</th></tr></thead><tbody id="ordersTable"></tbody></table></div></div>
+          </div>
+          <div id="clientsTab" class="tab-panel hidden">
+            <div class="card"><h3>Clientes</h3><div id="clientsList" class="side-list"></div></div>
+          </div>
+          <div id="financeTab" class="tab-panel hidden">
+            <div class="admin-grid">
+              <div class="card"><h3>Cobranza y pagos</h3><div class="table-wrap"><table><thead><tr><th>Orden</th><th>Cliente</th><th>Método</th><th>Total</th><th>Cobrado</th><th>Por cobrar</th></tr></thead><tbody id="financeTable"></tbody></table></div></div>
+              <div class="card"><h3>Modelo de utilidad</h3><div class="summary-card"><div class="summary-line"><span>Costo base tintorería aliada</span><strong id="financeBase">$0</strong></div><div class="summary-line"><span>Utilidad sobre prendas</span><strong id="financeMargin">$0</strong></div><div class="summary-line"><span>Ingreso por logística</span><strong id="financeLogistics">$0</strong></div><div class="summary-total"><span>Utilidad estimada</span><strong id="financeProfit">$0</strong></div></div></div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <div class="toast" id="toast"></div>
+
+  <script>
+    const garments = [
+      { name: 'Camisa', category: 'Ropa formal', price: 55 },
+      { name: 'Pantalón de vestir', category: 'Ropa formal', price: 70 },
+      { name: 'Saco', category: 'Ropa formal', price: 145 },
+      { name: 'Traje completo', category: 'Ropa formal', price: 215 },
+      { name: 'Vestido sencillo', category: 'Vestidos', price: 160 },
+      { name: 'Vestido largo / fiesta', category: 'Vestidos', price: 290 },
+      { name: 'Chamarra ligera', category: 'Chamarras', price: 150 },
+      { name: 'Chamarra gruesa', category: 'Chamarras', price: 220 },
+      { name: 'Abrigo', category: 'Abrigos', price: 280 },
+      { name: 'Suéter', category: 'Ropa casual', price: 95 },
+      { name: 'Blusa', category: 'Ropa casual', price: 65 },
+      { name: 'Falda', category: 'Ropa casual', price: 80 },
+      { name: 'Corbata', category: 'Accesorios', price: 50 },
+      { name: 'Edredón individual', category: 'Hogar', price: 210 },
+      { name: 'Edredón matrimonial', category: 'Hogar', price: 260 },
+      { name: 'Edredón queen/king', category: 'Hogar', price: 330 },
+      { name: 'Colcha', category: 'Hogar', price: 190 },
+      { name: 'Cobertor', category: 'Hogar', price: 230 },
+      { name: 'Manta decorativa', category: 'Hogar', price: 140 }
+    ];
+
+    const statusOptions = [
+      { label: 'Pendiente de pago', className: 'debt', progress: 8 },
+      { label: 'Pendiente de transferencia', className: 'debt', progress: 12 },
+      { label: 'Pago en validación', className: 'pending', progress: 18 },
+      { label: 'Pago confirmado', className: 'pending', progress: 24 },
+      { label: 'Recolección programada', className: 'pending', progress: 34 },
+      { label: 'Recolectado', className: 'process', progress: 46 },
+      { label: 'En tintorería', className: 'process', progress: 62 },
+      { label: 'Listo para entrega', className: 'pending', progress: 78 },
+      { label: 'En ruta', className: 'pending', progress: 90 },
+      { label: 'Entregada', className: 'done', progress: 100 },
+      { label: 'Cancelada', className: 'debt', progress: 0 }
+    ];
+
+    const trackingSteps = [
+      { labels: ['Pendiente de pago', 'Pendiente de transferencia', 'Pago en validación', 'Pago confirmado'], title: 'Pago y confirmación', desc: 'Validamos el pago y preparamos la recolección.' },
+      { labels: ['Recolección programada', 'Recolectado'], title: 'Recolección', desc: 'Pasamos por tus prendas en el horario elegido.' },
+      { labels: ['En tintorería'], title: 'Servicio de tintorería', desc: 'Tus prendas están siendo procesadas por la lavandería aliada.' },
+      { labels: ['Listo para entrega', 'En ruta'], title: 'Entrega', desc: 'Tu pedido está listo o en camino a tu domicilio.' },
+      { labels: ['Entregada'], title: 'Entregada', desc: 'Orden completada. Puedes repetir el pedido cuando quieras.' }
+    ];
+
+    const state = {
+      selectedPayMethod: 'card',
+      currentUser: { name: 'Marco Cruz', phone: '8126424062', email: 'marco@email.com', address: 'Col. Del Valle, Monterrey, N.L. Referencia: edificio con portón negro.', type: 'Hogar / familia', preference: 'WhatsApp' },
+      users: [{ name: 'Marco Cruz', phone: '8126424062', email: 'marco@email.com', address: 'Col. Del Valle, Monterrey, N.L. Referencia: edificio con portón negro.', type: 'Hogar / familia', preference: 'WhatsApp' }],
+      items: [
+        { name: 'Camisa', category: 'Ropa formal', price: 55, qty: 4 },
+        { name: 'Saco', category: 'Ropa formal', price: 145, qty: 1 },
+        { name: 'Edredón queen/king', category: 'Hogar', price: 330, qty: 1 }
+      ],
+      orders: [
+        { id: 'AC-1027', date: '2026-05-09', pickupTime: '10:00 - 12:00', client: 'Marco Cruz', phone: '8126424062', email: 'marco@email.com', address: 'Col. Del Valle, Monterrey', items: 6, lineItems: [{ name: 'Camisa', qty: 4, price: 55 }, { name: 'Saco', qty: 1, price: 145 }, { name: 'Edredón queen/king', qty: 1, price: 330 }], total: 914, base: 695, margin: 104, logistics: 119, tax: 0, payment: 'Transferencia bancaria', paid: 914, status: 'En tintorería', statusClass: 'process', frequency: 5, paymentReference: 'SPEI-99821' },
+        { id: 'AC-1025', date: '2026-05-08', pickupTime: '16:00 - 19:00', client: 'Marco Cruz', phone: '8126424062', email: 'marco@email.com', address: 'Col. Del Valle, Monterrey', items: 7, lineItems: [{ name: 'Camisa', qty: 5, price: 55 }, { name: 'Traje completo', qty: 1, price: 215 }, { name: 'Cobertor', qty: 1, price: 230 }], total: 997, base: 720, margin: 108, logistics: 169, tax: 0, payment: 'Transferencia bancaria', paid: 0, status: 'Pendiente de transferencia', statusClass: 'debt', frequency: 2, paymentReference: '' },
+        { id: 'AC-1024', date: '2026-05-07', pickupTime: '12:00 - 14:00', client: 'Fernanda Ruiz', phone: '8199988877', email: 'fernanda@email.com', address: 'Valle Oriente', items: 4, lineItems: [{ name: 'Vestido largo / fiesta', qty: 1, price: 290 }, { name: 'Chamarra ligera', qty: 1, price: 150 }, { name: 'Falda', qty: 2, price: 80 }], total: 809, base: 600, margin: 90, logistics: 119, tax: 0, payment: 'Tarjeta en línea', paid: 809, status: 'En ruta', statusClass: 'pending', frequency: 6, paymentReference: 'CARD-9821' }
+      ]
+    };
+
+    const marginRate = 0.15;
+    const taxRate = 0;
+    const $ = id => document.getElementById(id);
+    const money = value => new Intl.NumberFormat('es-MX', { style: 'currency', currency: 'MXN', maximumFractionDigits: 0 }).format(value || 0);
+
+    function todayISO(){
+      const d = new Date();
+      d.setMinutes(d.getMinutes() - d.getTimezoneOffset());
+      return d.toISOString().slice(0,10);
+    }
+
+    function initials(name){
+      return String(name || 'Cliente').split(' ').filter(Boolean).slice(0,2).map(w => w[0]).join('').toUpperCase();
+    }
+
+    function showToast(message){
+      const toast = $('toast');
+      toast.textContent = message;
+      toast.classList.add('show');
+      setTimeout(() => toast.classList.remove('show'), 2600);
+    }
+
+    function getStatusMeta(status){
+      return statusOptions.find(s => s.label === status) || statusOptions[0];
+    }
+
+    function statusClass(className){
+      return `status ${className}`;
+    }
+
+    function setAuthMode(mode){
+      const isRegister = mode === 'register';
+      $('registerForm').classList.toggle('hidden', !isRegister);
+      $('loginForm').classList.toggle('hidden', isRegister);
+      $('showRegister').classList.toggle('active', isRegister);
+      $('showLogin').classList.toggle('active', !isRegister);
+    }
+
+    function updateSteps(activeStep = 1){
+      const steps = [$('stepAccount'), $('stepAddress'), $('stepQuote'), $('stepPay'), $('stepTracking')];
+      steps.forEach((step, index) => {
+        step.classList.remove('active','done');
+        if(index + 1 < activeStep) step.classList.add('done');
+        if(index + 1 === activeStep) step.classList.add('active');
+      });
+    }
+
+    function applyUserToOrder(){
+      const user = state.currentUser;
+      if(!user) return;
+      $('clientName').value = user.name || '';
+      $('clientPhone').value = user.phone || '';
+      $('clientEmail').value = user.email || '';
+      $('clientAddress').value = user.address || '';
+      $('cardName').value = user.name || '';
+      $('accountStatusText').textContent = `${user.name} · ${user.email} · ${user.preference || 'WhatsApp'}`;
+      $('phoneAvatar').textContent = initials(user.name);
+      $('phoneGreeting').textContent = `Hola, ${String(user.name || 'Cliente').split(' ')[0]}`;
+      renderCustomerOrders();
+      renderPaymentCenter();
+    }
+
+    function createAccount(){
+      const user = {
+        name: $('registerName').value.trim(),
+        phone: $('registerPhone').value.trim(),
+        email: $('registerEmail').value.trim(),
+        address: $('registerAddress').value.trim(),
+        type: $('customerType').value,
+        preference: $('contactPreference').value
+      };
+      if(!user.name || !user.phone || !user.email || !$('registerPassword').value.trim()) return showToast('Completa nombre, WhatsApp, correo y contraseña.');
+      const existing = state.users.find(u => u.email.toLowerCase() === user.email.toLowerCase());
+      if(existing) Object.assign(existing, user); else state.users.push(user);
+      state.currentUser = user;
+      applyUserToOrder();
+      updateSteps(2);
+      showToast('Cuenta creada. Ahora puedes cotizar tu servicio.');
+      $('orden').scrollIntoView({ behavior: 'smooth', block: 'start' });
+      setTimeout(() => updateSteps(3), 500);
+    }
+
+    function loginAccount(){
+      const email = $('loginEmail').value.trim().toLowerCase();
+      let user = state.users.find(u => u.email.toLowerCase() === email);
+      if(!user){
+        user = { ...state.currentUser, email: email || 'cliente@email.com' };
+        state.users.push(user);
+      }
+      state.currentUser = user;
+      applyUserToOrder();
+      updateSteps(3);
+      showToast(`Sesión iniciada: ${user.name}`);
+      $('orden').scrollIntoView({ behavior: 'smooth', block: 'start' });
+    }
+
+    function populateGarments(){
+      $('garmentSelect').innerHTML = garments.map((g,index) => `<option value="${index}">${g.name} · ${g.category} · ${money(g.price)}</option>`).join('');
+      updateSelectedPrice();
+    }
+
+    function updateSelectedPrice(){
+      const item = garments[Number($('garmentSelect').value || 0)];
+      $('selectedPrice').textContent = money(item.price);
+    }
+
+    function totalsFromItems(items = state.items){
+      const base = items.reduce((sum,item) => sum + item.price * item.qty, 0);
+      const margin = Math.round(base * marginRate);
+      const logistics = Number($('deliveryZone')?.value || 119);
+      const tax = Math.round((base + margin + logistics) * taxRate);
+      const total = base + margin + logistics + tax;
+      return { base, margin, logistics, tax, total };
+    }
+
+    function renderItems(){
+      const list = $('itemList');
+      if(!state.items.length){
+        list.innerHTML = '<div class="empty">Agrega prendas para generar la cotización.</div>';
+      } else {
+        list.innerHTML = state.items.map((item,index) => `
+          <div class="order-item">
+            <div><strong>${item.name}</strong><span>${item.category} · ${item.qty} pieza(s) · ${money(item.price)} c/u</span></div>
+            <div class="price-chip">${money(item.price * item.qty)}</div>
+            <button class="btn-danger" onclick="removeItem(${index})">Quitar</button>
+          </div>
+        `).join('');
+      }
+      const totals = totalsFromItems();
+      $('subtotalText').textContent = money(totals.base);
+      $('marginText').textContent = money(totals.margin);
+      $('logisticsText').textContent = money(totals.logistics);
+      $('taxText').textContent = money(totals.tax);
+      $('totalText').textContent = money(totals.total);
+    }
+
+    window.removeItem = function(index){
+      state.items.splice(index,1);
+      renderItems();
+    };
+
+    function addGarment(){
+      const item = garments[Number($('garmentSelect').value)];
+      const qty = Math.max(1, Number($('garmentQty').value || 1));
+      const existing = state.items.find(g => g.name === item.name);
+      if(existing) existing.qty += qty; else state.items.push({ ...item, qty });
+      $('garmentQty').value = 1;
+      renderItems();
+      updateSteps(3);
+      showToast(`${item.name} agregado a la orden`);
+    }
+
+    function createOrder(){
+      if(!state.currentUser) return showToast('Primero crea una cuenta o inicia sesión.');
+      if(!state.items.length) return showToast('Agrega al menos una prenda para confirmar la orden.');
+      const totals = totalsFromItems();
+      const numericIds = state.orders.map(o => Number(String(o.id).replace('AC-',''))).filter(Boolean);
+      const nextId = Math.max(...numericIds,1027) + 1;
+      const preferredPayment = $('paymentMethod').value;
+      const status = preferredPayment === 'Transferencia bancaria' ? 'Pendiente de transferencia' : 'Pendiente de pago';
+      const meta = getStatusMeta(status);
+      const order = {
+        id: `AC-${nextId}`,
+        date: $('pickupDate').value || todayISO(),
+        pickupTime: $('pickupTime').value,
+        client: $('clientName').value.trim() || state.currentUser.name,
+        phone: $('clientPhone').value.trim(),
+        email: $('clientEmail').value.trim(),
+        address: $('clientAddress').value.trim(),
+        items: state.items.reduce((sum,item) => sum + item.qty, 0),
+        lineItems: state.items.map(item => ({ name: item.name, qty: item.qty, price: item.price })),
+        total: totals.total,
+        base: totals.base,
+        margin: totals.margin,
+        logistics: totals.logistics,
+        tax: totals.tax,
+        payment: preferredPayment,
+        paid: 0,
+        status,
+        statusClass: meta.className,
+        frequency: 1,
+        paymentReference: ''
+      };
+      state.orders.unshift(order);
+      state.items = [];
+      renderItems();
+      renderAll();
+      updateSteps(4);
+      showToast(`Orden ${order.id} creada. Continúa con el pago.`);
+      $('paymentOrderSelect').value = order.id;
+      renderPaymentCenter();
+      $('pago').scrollIntoView({ behavior: 'smooth', block: 'start' });
+    }
+
+    function customerOrders(){
+      const user = state.currentUser;
+      if(!user) return [];
+      return state.orders.filter(order =>
+        order.email?.toLowerCase() === user.email?.toLowerCase() ||
+        order.phone === user.phone ||
+        order.client?.toLowerCase() === user.name?.toLowerCase()
+      );
+    }
+
+    function currentPaymentOrder(){
+      const selected = $('paymentOrderSelect')?.value;
+      const list = customerOrders();
+      return list.find(o => o.id === selected) || list.find(o => o.paid < o.total) || list[0];
+    }
+
+    function renderPaymentCenter(){
+      const select = $('paymentOrderSelect');
+      if(!select) return;
+      const list = customerOrders();
+      if(!list.length){
+        select.innerHTML = '<option>Sin órdenes</option>';
+        $('paymentDueText').textContent = money(0);
+        $('paymentStatusBadge').textContent = 'Sin orden';
+        $('paymentStatusBadge').className = 'status debt';
+        $('paymentSummary').textContent = 'Crea una orden para habilitar el flujo de pago.';
+        $('confirmPayment').disabled = true;
+        return;
+      }
+      const previous = select.value;
+      select.innerHTML = list.map(order => `<option value="${order.id}">${order.id} · ${order.paid >= order.total ? 'Pagada' : 'Pendiente'} · ${money(order.total - order.paid)}</option>`).join('');
+      if(list.some(o => o.id === previous)) select.value = previous;
+      const order = currentPaymentOrder();
+      if(order) select.value = order.id;
+      updatePaymentSummary();
+    }
+
+    function updatePaymentSummary(){
+      const order = currentPaymentOrder();
+      if(!order) return;
+      const due = Math.max(0, order.total - order.paid);
+      $('paymentDueText').textContent = money(due);
+      $('paymentStatusBadge').textContent = due > 0 ? 'Por pagar' : 'Pagado';
+      $('paymentStatusBadge').className = statusClass(due > 0 ? 'debt' : 'done');
+      $('paymentSummary').innerHTML = `<strong>${order.id}</strong> · ${order.items} pieza(s) · ${order.payment}<br>${order.address}<br>Estado actual: ${order.status}`;
+      $('transferConcept').textContent = `Maison ${order.id}`;
+      $('confirmPayment').disabled = due <= 0;
+    }
+
+    function setPayMethod(method){
+      state.selectedPayMethod = method;
+      document.querySelectorAll('.pay-method').forEach(btn => btn.classList.toggle('active', btn.dataset.pay === method));
+      $('cardPaymentForm').classList.toggle('hidden', method !== 'card');
+      $('transferPaymentForm').classList.toggle('hidden', method !== 'transfer');
+      $('copyBankInfo').classList.toggle('hidden', method !== 'transfer');
+    }
+
+    function confirmPayment(){
+      const order = currentPaymentOrder();
+      if(!order) return showToast('No hay una orden seleccionada.');
+      if(order.paid >= order.total) return showToast('Esta orden ya está pagada.');
+      if(state.selectedPayMethod === 'card'){
+        const cleanCard = $('cardNumber').value.split(' ').join('');
+        if(!$('cardName').value.trim() || cleanCard.length < 12 || !$('cardExp').value.trim() || !$('cardCvv').value.trim()) return showToast('Completa los datos de la tarjeta.');
+        order.payment = 'Tarjeta en línea';
+        order.paymentReference = `CARD-${Math.floor(1000 + Math.random() * 9000)}`;
+        order.status = 'Pago confirmado';
+        order.statusClass = 'pending';
+      } else {
+        if(!$('transferReference').value.trim()) return showToast('Agrega la referencia de transferencia.');
+        order.payment = 'Transferencia bancaria';
+        order.paymentReference = $('transferReference').value.trim();
+        order.status = 'Pago en validación';
+        order.statusClass = 'pending';
+      }
+      order.paid = order.total;
+      renderAll();
+      updateSteps(5);
+      showToast(`Pago registrado para ${order.id}.`);
+      $('mis-ordenes').scrollIntoView({ behavior: 'smooth', block: 'start' });
+    }
+
+    function stepState(order, stepIndex){
+      if(order.status === 'Cancelada') return 'debt';
+      const activeIndex = trackingSteps.findIndex(step => step.labels.includes(order.status));
+      if(activeIndex === -1) return stepIndex === 0 ? 'active' : '';
+      if(stepIndex < activeIndex) return 'done';
+      if(stepIndex === activeIndex) return 'active';
+      return '';
+    }
+
+    function renderTimeline(order){
+      return `<div class="timeline">${trackingSteps.map((step,index) => `<div class="timeline-step ${stepState(order,index)}"><div class="dot">${index + 1}</div><div><strong>${step.title}</strong><span>${step.desc}</span></div></div>`).join('')}</div>`;
+    }
+
+    function renderCustomerOrders(){
+      const list = customerOrders();
+      const container = $('customerOrders');
+      if(!list.length){
+        container.innerHTML = '<div class="empty">Todavía no tienes órdenes. Crea una orden para ver aquí el seguimiento.</div>';
+        return;
+      }
+      container.innerHTML = list.map(order => {
+        const meta = getStatusMeta(order.status);
+        const items = (order.lineItems || []).map(item => `${item.qty}× ${item.name}`).join(', ');
+        const due = Math.max(0, order.total - order.paid);
+        return `
+          <article class="tracking-card">
+            <div class="tracking-main">
+              <div class="tracking-head">
+                <div><h3>${order.id}</h3><span>${order.date} · Recolección ${order.pickupTime || 'por confirmar'}</span></div>
+                <span class="${statusClass(order.statusClass)}">${order.status}</span>
+              </div>
+              <div class="bar"><div style="width:${meta.progress}%"></div></div>
+              ${renderTimeline(order)}
+            </div>
+            <div class="tracking-details">
+              <div class="detail-box"><span>Total</span><strong>${money(order.total)}</strong></div>
+              <div class="detail-box"><span>Pago</span><strong>${due <= 0 ? `Pagado · ${order.paymentReference || order.payment}` : `Por pagar ${money(due)}`}</strong></div>
+              <div class="detail-box"><span>Método</span><strong>${order.payment}</strong></div>
+              <div class="detail-box"><span>Prendas</span><strong>${order.items} pieza(s)</strong></div>
+              <div class="detail-box full"><span>Detalle</span><strong>${items || 'Sin detalle disponible'}</strong></div>
+              <div class="detail-box full"><span>Entrega</span><strong>${order.address}</strong></div>
+              <div class="detail-box full"><span>Próxima acción</span><strong>${nextAction(order)}</strong></div>
+              <div class="inline-actions" style="grid-column:1/-1;margin-top:2px">
+                ${due > 0 ? `<button class="btn btn-primary" onclick="payOrder('${order.id}')">Pagar ahora</button>` : ''}
+                <button class="btn btn-dark" onclick="repeatOrder('${order.id}')">Repetir pedido</button>
+                <button class="btn btn-ghost" onclick="showToast('Demo: aquí abriría WhatsApp con soporte.')">Contactar soporte</button>
+              </div>
+            </div>
+          </article>`;
+      }).join('');
+      updatePhoneFromOrder(list[0]);
+    }
+
+    function nextAction(order){
+      const map = {
+        'Pendiente de pago': 'Realiza el pago con tarjeta o transferencia para confirmar tu recolección.',
+        'Pendiente de transferencia': 'Realiza tu transferencia y registra la referencia para validar el pago.',
+        'Pago en validación': 'Estamos validando tu comprobante de transferencia.',
+        'Pago confirmado': 'Prepararemos tu recolección en el horario elegido.',
+        'Recolección programada': 'Ten tus prendas listas para el repartidor.',
+        'Recolectado': 'Tus prendas ya van camino a tintorería.',
+        'En tintorería': 'Estamos procesando tus prendas. Te avisaremos cuando estén listas.',
+        'Listo para entrega': 'Tu pedido está listo para salir a entrega.',
+        'En ruta': 'Tu pedido va en camino a tu domicilio.',
+        'Entregada': 'Orden completada. Puedes repetir el pedido cuando lo necesites.',
+        'Cancelada': 'Esta orden fue cancelada. Contacta soporte si necesitas ayuda.'
+      };
+      return map[order.status] || 'Te notificaremos el siguiente movimiento.';
+    }
+
+    window.payOrder = function(orderId){
+      $('paymentOrderSelect').value = orderId;
+      updatePaymentSummary();
+      showToast(`Orden ${orderId} seleccionada para pago.`);
+      $('pago').scrollIntoView({ behavior: 'smooth', block: 'start' });
+    };
+
+    window.repeatOrder = function(orderId){
+      const order = state.orders.find(o => o.id === orderId);
+      if(!order || !order.lineItems) return;
+      state.items = order.lineItems.map(line => {
+        const garment = garments.find(g => g.name === line.name) || { category: 'Prenda', price: line.price };
+        return { name: line.name, category: garment.category, price: line.price, qty: line.qty };
+      });
+      renderItems();
+      showToast(`Pedido ${orderId} copiado al cotizador.`);
+      $('orden').scrollIntoView({ behavior: 'smooth', block: 'start' });
+    };
+
+    function updatePhoneFromOrder(order){
+      if(!order) return;
+      const meta = getStatusMeta(order.status);
+      $('phoneOrderId').textContent = order.id;
+      $('phoneOrderStatus').textContent = `${order.status} · ${nextAction(order)}`;
+      $('phoneMiniStatus').textContent = order.status;
+      $('phoneMiniBadge').textContent = `${meta.progress}%`;
+      $('phoneMiniBadge').className = statusClass(order.statusClass);
+      $('phoneProgress').style.width = `${meta.progress}%`;
+    }
+
+    function renderStatusSelect(order){
+      return `<select class="status-select" onchange="updateOrderStatus('${order.id}', this.value)">${statusOptions.map(opt => `<option value="${opt.label}" ${order.status === opt.label ? 'selected' : ''}>${opt.label}</option>`).join('')}</select>`;
+    }
+
+    window.updateOrderStatus = function(orderId,newStatus){
+      const order = state.orders.find(o => o.id === orderId);
+      if(!order) return;
+      const meta = getStatusMeta(newStatus);
+      order.status = newStatus;
+      order.statusClass = meta.className;
+      if(newStatus === 'Pago confirmado' && order.paid === 0) order.paid = order.total;
+      if(newStatus === 'Pendiente de pago' || newStatus === 'Pendiente de transferencia') order.paid = 0;
+      if(newStatus === 'Entregada' && order.payment === 'Tarjeta en línea') order.paid = order.total;
+      renderAll();
+      switchTab('orders');
+      showToast(`Estatus de ${orderId} actualizado: ${newStatus}`);
+    };
+
+    function renderOrdersTable(targetId, limit = null){
+      const rows = (limit ? state.orders.slice(0,limit) : state.orders).map(order => {
+        if(targetId === 'ordersTable') return `
+          <tr>
+            <td data-label="Orden"><strong>${order.id}</strong></td>
+            <td data-label="Fecha">${order.date}</td>
+            <td data-label="Cliente">${order.client}</td>
+            <td data-label="Dirección">${order.address}</td>
+            <td data-label="Total"><strong>${money(order.total)}</strong></td>
+            <td data-label="Pago">${order.paid >= order.total ? 'Pagado' : 'Por cobrar'}</td>
+            <td data-label="Estatus"><span class="${statusClass(order.statusClass)}">${order.status}</span></td>
+            <td data-label="Actualizar">${renderStatusSelect(order)}</td>
+          </tr>`;
+        return `
+          <tr>
+            <td data-label="Orden"><strong>${order.id}</strong></td>
+            <td data-label="Cliente">${order.client}</td>
+            <td data-label="Prendas">${order.items} piezas</td>
+            <td data-label="Total"><strong>${money(order.total)}</strong></td>
+            <td data-label="Pago">${order.paid >= order.total ? 'Pagado' : 'Por cobrar'}</td>
+            <td data-label="Estatus"><span class="${statusClass(order.statusClass)}">${order.status}</span></td>
+          </tr>`;
+      }).join('');
+      $(targetId).innerHTML = rows;
+    }
+
+    function renderClients(){
+      const byClient = {};
+      state.orders.forEach(order => {
+        if(!byClient[order.client]) byClient[order.client] = { ...order, orders: 0, spent: 0, debt: 0 };
+        byClient[order.client].orders += 1;
+        byClient[order.client].spent += order.total;
+        byClient[order.client].debt += Math.max(0, order.total - order.paid);
+        byClient[order.client].frequency = Math.max(byClient[order.client].frequency || 0, order.frequency || 1);
+      });
+      const clients = Object.values(byClient).sort((a,b) => b.frequency - a.frequency);
+      const cards = clients.map(client => `
+        <div class="customer-card">
+          <div class="customer-card-top">
+            <div><strong>${client.client}</strong><span>${client.phone || 'Sin teléfono'} · ${client.email || 'Sin correo'}</span></div>
+            <span class="status ${client.debt > 0 ? 'debt' : 'done'}">${client.debt > 0 ? 'Adeudo' : 'Al corriente'}</span>
+          </div>
+          <span>${client.address}</span>
+          <div class="tiny-metrics">
+            <div><b>${client.orders}</b><small>Órdenes</small></div>
+            <div><b>${money(client.spent)}</b><small>Vendido</small></div>
+            <div><b>${client.frequency}</b><small>Frecuencia</small></div>
+          </div>
+        </div>`).join('');
+      $('clientsList').innerHTML = cards || '<div class="empty">Aún no hay clientes registrados.</div>';
+      $('topClients').innerHTML = cards || '<div class="empty">Aún no hay clientes frecuentes.</div>';
+    }
+
+    function renderFinance(){
+      $('financeTable').innerHTML = state.orders.map(order => `
+        <tr>
+          <td data-label="Orden"><strong>${order.id}</strong></td>
+          <td data-label="Cliente">${order.client}</td>
+          <td data-label="Método">${order.payment}</td>
+          <td data-label="Total"><strong>${money(order.total)}</strong></td>
+          <td data-label="Cobrado">${money(order.paid)}</td>
+          <td data-label="Por cobrar"><span class="${statusClass(order.paid >= order.total ? 'done' : 'debt')}">${money(Math.max(0, order.total - order.paid))}</span></td>
+        </tr>`).join('');
+      const base = state.orders.reduce((sum,o) => sum + o.base,0);
+      const margin = state.orders.reduce((sum,o) => sum + o.margin,0);
+      const logistics = state.orders.reduce((sum,o) => sum + o.logistics,0);
+      $('financeBase').textContent = money(base);
+      $('financeMargin').textContent = money(margin);
+      $('financeLogistics').textContent = money(logistics);
+      $('financeProfit').textContent = money(margin + logistics);
+    }
+
+    function renderAdmin(){
+      const revenue = state.orders.reduce((sum,o) => sum + o.total,0);
+      const profit = state.orders.reduce((sum,o) => sum + o.margin + o.logistics,0);
+      const repeat = new Set(state.orders.filter(o => o.frequency >= 3).map(o => o.client)).size;
+      $('kpiRevenue').textContent = money(revenue);
+      $('kpiProfit').textContent = money(profit);
+      $('kpiOrders').textContent = state.orders.length;
+      $('kpiRepeat').textContent = repeat;
+      renderOrdersTable('recentOrders',5);
+      renderOrdersTable('ordersTable');
+      renderClients();
+      renderFinance();
+    }
+
+    function renderAll(){
+      renderAdmin();
+      renderCustomerOrders();
+      renderPaymentCenter();
+    }
+
+    function switchTab(tab){
+      document.querySelectorAll('.tab-btn').forEach(btn => btn.classList.toggle('active', btn.dataset.tab === tab));
+      document.querySelectorAll('.tab-panel').forEach(panel => panel.classList.add('hidden'));
+      $(`${tab}Tab`).classList.remove('hidden');
+    }
+
+    function init(){
+      $('pickupDate').value = todayISO();
+      populateGarments();
+      renderItems();
+      applyUserToOrder();
+      renderAll();
+      updateSteps(1);
+      setPayMethod('card');
+
+      $('showRegister').addEventListener('click', () => setAuthMode('register'));
+      $('showLogin').addEventListener('click', () => setAuthMode('login'));
+      $('createAccount').addEventListener('click', createAccount);
+      $('loginAccount').addEventListener('click', loginAccount);
+      $('garmentSelect').addEventListener('change', updateSelectedPrice);
+      $('deliveryZone').addEventListener('change', renderItems);
+      $('addGarment').addEventListener('click', addGarment);
+      $('createOrder').addEventListener('click', createOrder);
+      $('paymentOrderSelect').addEventListener('change', updatePaymentSummary);
+      $('confirmPayment').addEventListener('click', confirmPayment);
+      $('copyBankInfo').addEventListener('click', () => showToast('Datos bancarios copiados al portapapeles en la versión final.'));
+      document.querySelectorAll('.pay-method').forEach(btn => btn.addEventListener('click', () => setPayMethod(btn.dataset.pay)));
+      document.querySelectorAll('.tab-btn').forEach(btn => btn.addEventListener('click', () => switchTab(btn.dataset.tab)));
+      document.querySelectorAll('[data-scroll]').forEach(btn => {
+        btn.addEventListener('click', () => {
+          const target = document.getElementById(btn.dataset.scroll);
+          target?.scrollIntoView({ behavior: 'smooth', block: 'start' });
+          document.querySelectorAll('.nav-btn').forEach(p => p.classList.remove('active'));
+          if(btn.classList.contains('nav-btn')) btn.classList.add('active');
+        });
+      });
+    }
+
+    init();
+  </script>
+</body>
+</html>
